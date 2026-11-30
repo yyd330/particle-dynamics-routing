@@ -16,6 +16,4 @@ venv/
 *.csv
 *.log
 
-# CI workflow lives locally until the GitHub token gains the workflow scope
-.github/workflows/
 
