@@ -998,7 +998,8 @@ def heat_map_plotting(topology: TOPOLOGY, grid_size: int, region_division: int,
                 break
 
     percentage_bounds = sorted({lo for _, lo in color_code} | {100.0})
-    cmap = mcolors.ListedColormap(list(reversed(color_list)), under="lightpink")
+    cmap = mcolors.ListedColormap(list(reversed(color_list)))
+    cmap.set_under("lightpink")  # compat: ListedColormap(under=) needs matplotlib>=3.11
     norm = mcolors.BoundaryNorm(percentage_bounds, cmap.N)
     import matplotlib.cm as mcm
     sm = mcm.ScalarMappable(cmap=cmap, norm=norm)
